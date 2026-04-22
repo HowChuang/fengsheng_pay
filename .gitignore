@@ -39,3 +39,6 @@ local-maven-repo/
 
 # Mac
 .DS_Store
+
+# Local properties
+local.properties
