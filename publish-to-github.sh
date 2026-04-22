@@ -5,11 +5,11 @@
 
 set -e
 
-echo "=== SF Pay SDK GitHub Packages发布脚本 ==="
+echo "=== isoftstone Pay SDK GitHub Packages发布脚本 ==="
 
 # 配置信息
-GROUP_ID="com.sfpay"
-ARTIFACT_ID="sfpaysdk"
+GROUP_ID="zhaoweichuang"
+ARTIFACT_ID="isoftstone"
 VERSION="1.4.1"
 AAR_FILE="sfpaysdk-android-V1.4.1-release.aar"
 

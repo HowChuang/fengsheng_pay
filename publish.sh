@@ -8,8 +8,8 @@ set -e
 echo "=== SF Pay SDK Maven发布脚本 ==="
 
 # 配置信息
-GROUP_ID="com.sfpay"
-ARTIFACT_ID="sfpaysdk"
+GROUP_ID="zhaoweichuang"
+ARTIFACT_ID="isoftstone"
 VERSION="1.4.1"
 AAR_FILE="sfpaysdk-android-V1.4.1-release.aar"
 
@@ -44,9 +44,9 @@ cat > "$MAVEN_PATH/$ARTIFACT_ID-$VERSION.pom" << EOF
   <artifactId>$ARTIFACT_ID</artifactId>
   <version>$VERSION</version>
   <packaging>aar</packaging>
-  <name>SF Pay SDK</name>
-  <description>SF Pay Android SDK</description>
-  <url>https://github.com/your-repo/sfpaysdk</url>
+  <name>isoftstone Pay SDK</name>
+  <description>isoftstone Pay Android SDK</description>
+  <url>https://github.com/HowChuang/fengsheng_pay</url>
   <licenses>
     <license>
       <name>The Apache License, Version 2.0</name>
@@ -55,15 +55,15 @@ cat > "$MAVEN_PATH/$ARTIFACT_ID-$VERSION.pom" << EOF
   </licenses>
   <developers>
     <developer>
-      <id>sfpay</id>
-      <name>SF Pay Team</name>
-      <email>dev@sfpay.com</email>
+      <id>HowChuang</id>
+      <name>HowChuang</name>
+      <email>dev@example.com</email>
     </developer>
   </developers>
   <scm>
-    <connection>scm:git:github.com/your-repo/sfpaysdk.git</connection>
-    <developerConnection>scm:git:ssh://github.com/your-repo/sfpaysdk.git</developerConnection>
-    <url>https://github.com/your-repo/sfpaysdk</url>
+    <connection>scm:git:github.com/HowChuang/fengsheng_pay.git</connection>
+    <developerConnection>scm:git:ssh://github.com/HowChuang/fengsheng_pay.git</developerConnection>
+    <url>https://github.com/HowChuang/fengsheng_pay</url>
   </scm>
 </project>
 EOF

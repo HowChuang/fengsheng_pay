@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "sfpaysdk-android"
+rootProject.name = "fengsheng_pay"
 include ':sfpaysdk'

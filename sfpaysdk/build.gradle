@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace 'com.sfpay.sdk'
+    namespace 'zhaoweichuang.sdk'
     compileSdk 34
 
     defaultConfig {
@@ -33,8 +33,8 @@ android {
 publishing {
     publications {
         release(MavenPublication) {
-            groupId = 'com.sfpay'
-            artifactId = 'sfpaysdk'
+            groupId = 'zhaoweichuang'
+            artifactId = 'isoftstone'
             version = '1.4.1'
 
             // 发布AAR文件
@@ -42,9 +42,9 @@ publishing {
 
             // 添加POM信息
             pom {
-                name = 'SF Pay SDK'
-                description = 'SF Pay Android SDK'
-                url = 'https://github.com/your-repo/sfpaysdk'
+                name = 'isoftstone Pay SDK'
+                description = 'isoftstone Pay Android SDK'
+                url = 'https://github.com/HowChuang/fengsheng_pay'
                 
                 licenses {
                     license {
@@ -55,16 +55,16 @@ publishing {
                 
                 developers {
                     developer {
-                        id = 'sfpay'
-                        name = 'SF Pay Team'
-                        email = 'dev@sfpay.com'
+                        id = 'HowChuang'
+                        name = 'HowChuang'
+                        email = 'dev@example.com'
                     }
                 }
                 
                 scm {
-                    connection = 'scm:git:github.com/your-repo/sfpaysdk.git'
-                    developerConnection = 'scm:git:ssh://github.com/your-repo/sfpaysdk.git'
-                    url = 'https://github.com/your-repo/sfpaysdk'
+                    connection = 'scm:git:github.com/HowChuang/fengsheng_pay.git'
+                    developerConnection = 'scm:git:ssh://github.com/HowChuang/fengsheng_pay.git'
+                    url = 'https://github.com/HowChuang/fengsheng_pay'
                 }
             }
         }
@@ -80,7 +80,7 @@ publishing {
         // GitHub Packages（公网仓库）
         maven {
             name = 'github'
-            url = uri("https://maven.pkg.github.com/YOUR_USERNAME/YOUR_REPO")
+            url = uri("https://maven.pkg.github.com/HowChuang/fengsheng_pay")
             credentials {
                 username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
                 password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
