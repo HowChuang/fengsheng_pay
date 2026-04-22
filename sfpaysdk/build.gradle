@@ -1,0 +1,113 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'com.sfpay.sdk'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.4.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// 配置发布到Maven仓库
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = 'com.sfpay'
+            artifactId = 'sfpaysdk'
+            version = '1.4.1'
+
+            // 发布AAR文件
+            artifact("../sfpaysdk-android-V1.4.1-release.aar")
+
+            // 添加POM信息
+            pom {
+                name = 'SF Pay SDK'
+                description = 'SF Pay Android SDK'
+                url = 'https://github.com/your-repo/sfpaysdk'
+                
+                licenses {
+                    license {
+                        name = 'The Apache License, Version 2.0'
+                        url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'sfpay'
+                        name = 'SF Pay Team'
+                        email = 'dev@sfpay.com'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:github.com/your-repo/sfpaysdk.git'
+                    developerConnection = 'scm:git:ssh://github.com/your-repo/sfpaysdk.git'
+                    url = 'https://github.com/your-repo/sfpaysdk'
+                }
+            }
+        }
+    }
+    
+    repositories {
+        // 本地Maven仓库（用于测试）
+        maven {
+            name = 'local'
+            url = layout.buildDirectory.dir('repo')
+        }
+        
+        // GitHub Packages（公网仓库）
+        maven {
+            name = 'github'
+            url = uri("https://maven.pkg.github.com/YOUR_USERNAME/YOUR_REPO")
+            credentials {
+                username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+                password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+        
+        // Sonatype Maven Central（公网仓库）
+        maven {
+            name = 'sonatype'
+            url = "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
+            credentials {
+                username = project.findProperty("sonatypeUsername") ?: ""
+                password = project.findProperty("sonatypePassword") ?: ""
+            }
+        }
+    }
+}
+
+// 创建发布任务
+task publishToLocal {
+    dependsOn 'publishReleasePublicationToLocalRepository'
+}
+
+task publishToGitHub {
+    dependsOn 'publishReleasePublicationToGithubRepository'
+}
+
+task publishToMavenCentral {
+    dependsOn 'publishReleasePublicationToSonatypeRepository'
+}
